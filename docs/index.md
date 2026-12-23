@@ -1,22 +1,24 @@
-# memory-verdict
+# agent-memory-check
 
-[![CI](https://github.com/The-Science-of-Insight/memory-verdict/actions/workflows/ci.yml/badge.svg)](https://github.com/The-Science-of-Insight/memory-verdict/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/pypi/v/soi-memory-verdict.svg)](https://pypi.org/project/soi-memory-verdict/)
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](https://github.com/The-Science-of-Insight/memory-verdict/blob/main/LICENSE)
+[![CI](https://github.com/The-Science-of-Insight/agent-memory-check/actions/workflows/ci.yml/badge.svg)](https://github.com/The-Science-of-Insight/agent-memory-check/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/soi-agent-memory-check.svg)](https://pypi.org/project/soi-agent-memory-check/)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](https://github.com/The-Science-of-Insight/agent-memory-check/blob/main/LICENSE)
 ![Status](https://img.shields.io/badge/status-prototype%2C%20simulation--tested-orange)
 
 **In simulation, replicate-level t intervals mostly kept memory verdicts near nominal error rates.**
 
-memory_verdict is a Python library that says whether an agent's memory beats both no memory and history replay by more than run-to-run noise. Given per-task scores for each arm from at least three (ideally five) reruns with fresh seeds and warm-up sets, it returns Necessary, Neutral or Burden with intervals and warnings. Tested on simulated data only.
+memory_verdict is a Python library that says whether an agent's memory beats both no memory and history replay by more than run-to-run noise. Given per-task scores for each arm from at least three (ideally six or more) reruns with fresh seeds and warm-up sets, it returns Necessary, Neutral or Burden with intervals and warnings. Tested on simulated data only.
+
+In its case study, and in the docstring below, this tool is called `memory_verdict`. Import it as `agent_memory_check`.
 
 A product of [The Science of Insight](https://github.com/The-Science-of-Insight). It came out of a published
-Agent systems case study (2026-12-11): [overview](https://insight.agenticstandardmodel.ai/agents/2026-12-11/case/) · [paper](https://insight.agenticstandardmodel.ai/agents/2026-12-11/paper/) ·
-[software](https://insight.agenticstandardmodel.ai/agents/2026-12-11/software/) · [research log](https://insight.agenticstandardmodel.ai/agents/2026-12-11/log/).
+Agent systems case study (2026-12-11): [overview](https://insight.agenticstandardmodel.ai/agents/2026-12-11/case/) · [paper](https://insight.agenticstandardmodel.ai/agents/2026-12-11/case/paper/) ·
+[software](https://insight.agenticstandardmodel.ai/agents/2026-12-11/case/software/) · [knowledge graph](https://insight.agenticstandardmodel.ai/agents/2026-12-11/case/graph/).
 
 ## Install
 
 ```bash
-pip install soi-memory-verdict
+pip install soi-agent-memory-check
 ```
 
 numpy is the only dependency (pandas optional). Python 3.10 or newer.
@@ -24,11 +26,11 @@ numpy is the only dependency (pandas optional). Python 3.10 or newer.
 ## Use
 
 ```python
-import memory_verdict
+import agent_memory_check
 ```
 
 ```bash
-memory-verdict --help          # or: python -m memory_verdict --help
+agent-memory-check --help          # or: python -m agent_memory_check --help
 ```
 
 | Function |
@@ -37,6 +39,10 @@ memory-verdict --help          # or: python -m memory_verdict --help
 | `t_quantile(p, df)` |
 | `verdict(scores, memory="memory", references=None, level=0.95, t_crit=None, no_memory_ref=None, replay_ref=None, spread_ratio=2.0)` |
 | `from_long(data, arm="arm", replicate="replicate", task="task", score="score", memory="memory", references=None, level=0.95, no_memory_ref=None, replay_ref=None, spread_ratio=2.0)` |
+
+## Worked example
+
+[docs/examples/walkthrough.ipynb](examples/walkthrough.ipynb) applies the tool to data outside its case study, step by step, with outputs.
 
 ## When to trust it
 
@@ -58,14 +64,15 @@ What it does
   a t interval on the mean of those R replicate-level differences. The verdict follows the MemVerdict rule
   (Dixit et al.): Necessary if memory beats every reference (every lower bound above 0), Burden if it loses to
   any reference (some upper bound below 0), Neutral otherwise. Requiring every lower bound to clear 0 is an
-  intersection-union test, so a false Necessary is held at the one-sided level (2.5% at level 0.95) without a
-  multiplicity correction; a false Burden is at most the level times the number of references.
+  intersection-union test, so with valid intervals a false Necessary is held at the one-sided level (2.5% at level 0.95)
+  without a multiplicity correction (with few replicates and lock-in effects the intervals are not valid); a false Burden is at most the level times the number of references.
 
 When to trust it
   * The replicate, not the task, is the unit of the interval. In the case study, when memory's effect varied
     by warm-up set, intervals that resampled only tasks, or used one run, or the best of several warm-up sets,
     called memory Necessary 11% to 75% of the time when it was no better than replay; this rule stayed near its
-    nominal rate with 5 or more replicates.
+    nominal rate with 5 or more replicates under ordinary warm-up effects;
+    when memory locks in a right or wrong rule, 5 can never get below 2.5% and at least 6 are needed.
   * Replicates are independent reruns: fresh seeds and, for memory, fresh warm-up sets.
   * If you chose this memory design out of several, pass only replicates that were not used to choose it.
     Holding out tasks from the same runs did not remove the selection bias in the case study; fresh
@@ -128,7 +135,7 @@ python benchmarks/bench.py
 
 ## Documentation
 
-[https://the-science-of-insight.github.io/memory-verdict/](https://the-science-of-insight.github.io/memory-verdict/) (built from `docs/` with `mkdocs serve`).
+[https://the-science-of-insight.github.io/agent-memory-check/](https://the-science-of-insight.github.io/agent-memory-check/) (built from `docs/` with `mkdocs serve`).
 
 ## Releases
 

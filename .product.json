@@ -1,6 +1,8 @@
 {
- "repo": "memory-verdict",
- "dist": "soi-memory-verdict",
+ "repo": "agent-memory-check",
+ "dist": "soi-agent-memory-check",
+ "module": "agent_memory_check",
+ "old_repo": "memory-verdict",
  "tool": "memory_verdict",
  "version": "0.1.0",
  "domain": "agents",

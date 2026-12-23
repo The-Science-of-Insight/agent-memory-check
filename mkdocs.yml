@@ -1,8 +1,8 @@
-site_name: memory-verdict
+site_name: agent-memory-check
 site_description: "In simulation, replicate-level t intervals mostly kept memory verdicts near nominal error rates"
-site_url: https://the-science-of-insight.github.io/memory-verdict/
-repo_url: https://github.com/The-Science-of-Insight/memory-verdict
-repo_name: The-Science-of-Insight/memory-verdict
+site_url: https://the-science-of-insight.github.io/agent-memory-check/
+repo_url: https://github.com/The-Science-of-Insight/agent-memory-check
+repo_name: The-Science-of-Insight/agent-memory-check
 theme:
   name: material
   features: [content.code.copy]

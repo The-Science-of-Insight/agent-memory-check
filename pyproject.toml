@@ -3,7 +3,7 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "soi-memory-verdict"
+name = "soi-agent-memory-check"
 version = "0.1.0"
 description = "In simulation, replicate-level t intervals mostly kept memory verdicts near nominal error rates. From a Science of Insight case study; tested in simulation."
 readme = "README.md"
@@ -28,19 +28,19 @@ dependencies = ["numpy>=1.24"]
 pandas = ["pandas>=1.5"]
 test = ["pytest>=7", "pytest-xdist>=3", "pandas>=1.5"]
 docs = ["mkdocs-material>=9.5"]
-dev = ["soi-memory-verdict[test,docs]", "build>=1.2", "twine>=5", "ruff>=0.5"]
+dev = ["soi-agent-memory-check[test,docs]", "build>=1.2", "twine>=5", "ruff>=0.5"]
 
 [project.scripts]
-memory-verdict = "memory_verdict.__main__:run"
+agent-memory-check = "agent_memory_check.__main__:run"
 
 [project.urls]
-Homepage = "https://github.com/The-Science-of-Insight/memory-verdict"
-Documentation = "https://the-science-of-insight.github.io/memory-verdict/"
+Homepage = "https://github.com/The-Science-of-Insight/agent-memory-check"
+Documentation = "https://the-science-of-insight.github.io/agent-memory-check/"
 "Case study" = "https://insight.agenticstandardmodel.ai/agents/2026-12-11/case/"
-Issues = "https://github.com/The-Science-of-Insight/memory-verdict/issues"
+Issues = "https://github.com/The-Science-of-Insight/agent-memory-check/issues"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/memory_verdict"]
+packages = ["src/agent_memory_check"]
 
 [tool.hatch.build.targets.sdist]
 include = ["src", "tests", "benchmarks", "docs", "README.md", "LICENSE", "CHANGELOG.md", "mkdocs.yml"]

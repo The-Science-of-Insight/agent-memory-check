@@ -13,14 +13,15 @@ What it does
   a t interval on the mean of those R replicate-level differences. The verdict follows the MemVerdict rule
   (Dixit et al.): Necessary if memory beats every reference (every lower bound above 0), Burden if it loses to
   any reference (some upper bound below 0), Neutral otherwise. Requiring every lower bound to clear 0 is an
-  intersection-union test, so a false Necessary is held at the one-sided level (2.5% at level 0.95) without a
-  multiplicity correction; a false Burden is at most the level times the number of references.
+  intersection-union test, so with valid intervals a false Necessary is held at the one-sided level (2.5% at level 0.95)
+  without a multiplicity correction (with few replicates and lock-in effects the intervals are not valid); a false Burden is at most the level times the number of references.
 
 When to trust it
   * The replicate, not the task, is the unit of the interval. In the case study, when memory's effect varied
     by warm-up set, intervals that resampled only tasks, or used one run, or the best of several warm-up sets,
     called memory Necessary 11% to 75% of the time when it was no better than replay; this rule stayed near its
-    nominal rate with 5 or more replicates.
+    nominal rate with 5 or more replicates under ordinary warm-up effects;
+    when memory locks in a right or wrong rule, 5 can never get below 2.5% and at least 6 are needed.
   * Replicates are independent reruns: fresh seeds and, for memory, fresh warm-up sets.
   * If you chose this memory design out of several, pass only replicates that were not used to choose it.
     Holding out tasks from the same runs did not remove the selection bias in the case study; fresh
@@ -206,7 +207,7 @@ def verdict(scores, memory="memory", references=None, level=0.95, t_crit=None, n
                          f"{ {a: x.shape for a, x in arr.items()} }")
     R, n = shape
     if R < 3:
-        raise ValueError(f"{R} replicates; at least 3 are needed (5 or more recommended)")
+        raise ValueError(f"{R} replicates; at least 3 are needed (6 or more recommended)")
     if n < 1:
         raise ValueError("no tasks")
     t = float(t_crit) if t_crit is not None else t_quantile(1 - (1 - level) / 2, R - 1)
@@ -226,9 +227,9 @@ def verdict(scores, memory="memory", references=None, level=0.95, t_crit=None, n
     hi = min(c["hi"] for c in contrasts.values())
     v = "necessary" if lo > 0 else ("burden" if hi < 0 else "neutral")
     binding = min(contrasts, key=lambda k: contrasts[k]["diff"])
-    if R < 5:
+    if R < 6:
         warns.append(f"only {R} replicates: a memory whose warm-up set locks in a right or wrong rule can look "
-                     "consistent by luck, and the interval cannot see it. Use 5 or more.")
+                     "consistent by luck, and the interval cannot see it. Use 6 or more.")
     for r, c in contrasts.items():
         if c["replicate_min"] < 0 < c["replicate_max"] and c["spread_ratio"] > float(spread_ratio):
             warns.append(f"vs {r}: replicates disagree in sign (range {c['replicate_min']:+.3f} to "

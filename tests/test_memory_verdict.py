@@ -12,7 +12,7 @@ from contextlib import redirect_stdout
 import numpy as np
 
 inv = load_study()
-import memory_verdict as mv
+import agent_memory_check as mv
 
 
 def test_t_quantile_matches_tables():

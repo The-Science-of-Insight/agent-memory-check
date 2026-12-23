@@ -1,7 +1,7 @@
 """Benchmark case for memory_verdict: make(n, rng) returns a zero-argument call to time."""
 import numpy as np
 
-import memory_verdict as tool
+import agent_memory_check as tool
 
 SIZES = {"small": 200, "large": 5000}
 
